@@ -70,9 +70,6 @@
         { label: 'Овощи', grams: '100 г' }
       ]
     },
-     
-      ]
-    },
     {
       id: 'shawarma-cheese',
       category: 'Шаурма',
