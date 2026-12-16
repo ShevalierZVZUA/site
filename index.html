@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Сытый папа — Быстрый заказ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sticky-chrome" id="top">
+    <!-- Липкая шапка сайта -->
+    <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <a href="#top" class="brand-title" id="header-brand-name">Сытый папа</a>
+        <div class="brand-meta">
+          <span id="header-address">г. Малоярославец, ул. Кирова, 1</span>
+          <span class="meta-sep" aria-hidden="true">•</span>
+          <span id="header-hours">Ежедневно 10:00–23:00</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <a href="tel:+79066226538" class="header-phone" id="header-phone">
+          +7 (906) 622-65-38
+        </a>
+        <button type="button" class="cart-btn" id="cart-btn" aria-label="Корзина, товаров: 0">
+          <svg class="cart-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="cart-btn-sum" id="cart-total-header">0 ₽</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Липкая панель категорий -->
+  <nav class="category-tabs-bar" aria-label="Категории меню">
+    <div class="container">
+      <div class="category-tabs" id="category-tabs" role="tablist">
+        <button type="button" class="cat-tab is-active" data-category="Все" role="tab" aria-selected="true">Все</button>
+        <button type="button" class="cat-tab" data-category="Шаурма" role="tab" aria-selected="false">Шаурма</button>
+        <button type="button" class="cat-tab" data-category="Бургеры" role="tab" aria-selected="false">Бургеры</button>
+        <button type="button" class="cat-tab" data-category="Фритюр и закуски" role="tab" aria-selected="false">Фритюр и закуски</button>
+        <button type="button" class="cat-tab" data-category="Напитки" role="tab" aria-selected="false">Напитки</button>
+      </div>
+    </div>
+  </nav>
+  </div>
+
+  <!-- Главная витрина меню -->
+  <main class="menu-main" id="menu-view">
+    <div class="container">
+      <div class="menu-grid" id="menu-grid"></div>
+    </div>
+  </main>
+
+  <!-- Минималистичный подвал -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-info">
+        <strong class="footer-brand" id="footer-brand-name">Сытый папа</strong>
+        <span class="footer-address" id="footer-address">г. Малоярославец, ул. Кирова, 1</span>
+        <span class="footer-hours" id="footer-hours">Ежедневно 10:00–23:00</span>
+      </div>
+      <a href="tel:+79066226538" class="footer-phone" id="footer-phone">+7 (906) 622-65-38</a>
+      <p class="footer-consent">
+        Оформляя заказ на сайте, вы соглашаетесь на обработку персональных данных для выполнения заказа.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Модуль корзины и оформления заказа -->
+  <section class="cart-overlay" id="cart-overlay" hidden aria-label="Корзина и оформление заказа">
+    <div class="cart-shell">
+      <div class="cart-header">
+        <h2 class="cart-heading" id="cart-heading">Корзина</h2>
+        <button type="button" class="cart-close-btn" id="cart-close-btn" aria-label="Закрыть корзину">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- 1. Состояние пустой корзины -->
+      <div class="cart-empty" id="cart-empty" hidden>
+        <div class="empty-icon" aria-hidden="true">🌯</div>
+        <p class="empty-text">Выберите пожалуйста хотя бы одно блюдо, чтобы продолжить заказ</p>
+        <button type="button" class="back-menu-btn" id="back-menu-btn">
+          Вернуться в меню
+        </button>
+      </div>
+
+      <!-- 2 и 3. Список товаров и форма оформления -->
+      <div class="cart-content" id="cart-content" hidden>
+        <div class="cart-items" id="cart-items"></div>
+
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <!-- Способ получения -->
+          <div class="field-block">
+            <span class="field-label">Способ получения</span>
+            <div class="toggle-group" role="radiogroup" aria-label="Способ получения">
+              <label class="toggle-opt">
+                <input type="radio" name="deliveryType" value="Самовывоз" checked>
+                <span class="toggle-pill">Самовывоз</span>
+              </label>
+              <label class="toggle-opt">
+                <input type="radio" name="deliveryType" value="Доставка">
+                <span class="toggle-pill">Доставка</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Время готовности -->
+          <div class="field-block">
+            <span class="field-label">Время готовности</span>
+            <div class="toggle-group toggle-group-3" role="radiogroup" aria-label="Время готовности">
+              <label class="toggle-opt">
+                <input type="radio" name="readyTime" value="Как можно быстрее (~15 мин)" checked>
+                <span class="toggle-pill">Быстрее (~15 мин)</span>
+              </label>
+              <label class="toggle-opt">
+                <input type="radio" name="readyTime" value="Через 30 минут">
+                <span class="toggle-pill">Через 30 мин</span>
+              </label>
+              <label class="toggle-opt">
+                <input type="radio" name="readyTime" value="Ко времени">
+                <span class="toggle-pill">Ко времени</span>
+              </label>
+            </div>
+            <div class="custom-time-wrap" id="custom-time-wrap" hidden>
+              <label for="custom-time-input" class="sub-label">Укажите время:</label>
+              <input type="time" id="custom-time-input" class="text-input time-input" value="21:30">
+            </div>
+          </div>
+
+          <!-- Номер телефона -->
+          <div class="field-block" id="phone-field-block">
+            <label for="phone-input" class="field-label">Номер телефона</label>
+            <input
+              type="tel"
+              id="phone-input"
+              class="text-input"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="+7 (___) ___-__-__"
+              maxlength="18"
+            >
+            <p class="field-error" id="phone-error" hidden>Введите полный номер телефона (11 цифр)</p>
+          </div>
+
+          <!-- Адрес доставки -->
+          <div class="field-block" id="address-field-block" hidden>
+            <label for="address-input" class="field-label">Адрес доставки</label>
+            <input
+              type="text"
+              id="address-input"
+              class="text-input"
+              autocomplete="street-address"
+              placeholder="Улица, дом, подъезд, квартира"
+            >
+            <p class="field-error" id="address-error" hidden>Укажите адрес доставки</p>
+          </div>
+
+          <!-- Пожелания -->
+          <div class="field-block">
+            <label for="wishes-input" class="field-label">Пожелания повару и детали выдачи</label>
+            <textarea
+              id="wishes-input"
+              class="text-input textarea-input"
+              rows="2"
+              placeholder="Например: без лука, положить больше салфеток"
+            ></textarea>
+          </div>
+
+          <!-- Способ оплаты -->
+          <div class="field-block">
+            <span class="field-label">Способ оплаты</span>
+            <div class="toggle-group" role="radiogroup" aria-label="Способ оплаты">
+              <label class="toggle-opt">
+                <input type="radio" name="paymentType" value="При получении" checked>
+                <span class="toggle-pill">При получении</span>
+              </label>
+              <label class="toggle-opt">
+                <input type="radio" name="paymentType" value="Онлайн по СБП (QR-код)">
+                <span class="toggle-pill">Онлайн по СБП (QR-код)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Предупреждение анти-спама -->
+          <div class="spam-warning" id="spam-warning" role="alert" hidden>
+            Ваш предыдущий заказ ещё готовится. Для нового заказа позвоните менеджеру
+          </div>
+
+          <div class="checkout-summary">
+            <div class="summary-row">
+              <span>Итого к оплате</span>
+              <strong id="cart-total-price">0 ₽</strong>
+            </div>
+            <button
+              type="submit"
+              class="submit-order-btn is-disabled"
+              id="submit-order-btn"
+              aria-disabled="true"
+            >
+              Оформить заказ
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 5. Экран статуса заказа (Success + Трекер) -->
+      <div class="order-success" id="order-success" hidden>
+        <div class="success-badge">Заказ оформлен</div>
+        <h3 class="order-number" id="order-number">#0000</h3>
+        <p class="order-subtitle" id="order-subtitle">Спасибо! Передали заказ на кухню.</p>
+
+        <!-- Блок СБП QR -->
+        <div class="sbp-box" id="sbp-box" hidden>
+          <div class="sbp-title">Оплата по СБП</div>
+          <div class="sbp-qr" aria-label="QR-код для оплаты по СБП">
+            <svg viewBox="0 0 120 120" width="136" height="136" shape-rendering="crispEdges" role="img" aria-label="СБП QR-код">
+              <rect width="120" height="120" fill="#ffffff"/>
+              <rect x="8" y="8" width="32" height="32" fill="#141414"/>
+              <rect x="13" y="13" width="22" height="22" fill="#ffffff"/>
+              <rect x="18" y="18" width="12" height="12" fill="#141414"/>
+              <rect x="80" y="8" width="32" height="32" fill="#141414"/>
+              <rect x="85" y="13" width="22" height="22" fill="#ffffff"/>
+              <rect x="90" y="18" width="12" height="12" fill="#141414"/>
+              <rect x="8" y="80" width="32" height="32" fill="#141414"/>
+              <rect x="13" y="85" width="22" height="22" fill="#ffffff"/>
+              <rect x="18" y="90" width="12" height="12" fill="#141414"/>
+              <rect x="48" y="10" width="6" height="6" fill="#141414"/>
+              <rect x="60" y="10" width="12" height="6" fill="#141414"/>
+              <rect x="48" y="22" width="12" height="6" fill="#141414"/>
+              <rect x="66" y="22" width="6" height="12" fill="#141414"/>
+              <rect x="48" y="34" width="6" height="6" fill="#141414"/>
+              <rect x="10" y="48" width="12" height="6" fill="#141414"/>
+              <rect x="28" y="48" width="6" height="12" fill="#141414"/>
+              <rect x="42" y="48" width="18" height="6" fill="#141414"/>
+              <rect x="66" y="48" width="12" height="6" fill="#141414"/>
+              <rect x="84" y="48" width="12" height="6" fill="#141414"/>
+              <rect x="102" y="48" width="10" height="12" fill="#141414"/>
+              <rect x="10" y="60" width="6" height="12" fill="#141414"/>
+              <rect x="22" y="66" width="12" height="6" fill="#141414"/>
+              <rect x="48" y="60" width="12" height="12" fill="#141414"/>
+              <rect x="66" y="60" width="6" height="6" fill="#141414"/>
+              <rect x="78" y="60" width="18" height="6" fill="#141414"/>
+              <rect x="48" y="78" width="6" height="12" fill="#141414"/>
+              <rect x="60" y="78" width="12" height="6" fill="#141414"/>
+              <rect x="78" y="78" width="6" height="18" fill="#141414"/>
+              <rect x="90" y="72" width="12" height="12" fill="#141414"/>
+              <rect x="106" y="72" width="6" height="12" fill="#141414"/>
+              <rect x="48" y="96" width="18" height="6" fill="#141414"/>
+              <rect x="72" y="102" width="12" height="10" fill="#141414"/>
+              <rect x="90" y="96" width="22" height="6" fill="#141414"/>
+              <rect x="96" y="106" width="16" height="6" fill="#141414"/>
+            </svg>
+          </div>
+          <p class="sbp-amount">Сумма к переводу: <strong id="sbp-amount-value">0 ₽</strong></p>
+          <p class="sbp-details" id="sbp-details"></p>
+        </div>
+
+        <!-- Визуальный прогресс-бар и таймер -->
+        <div class="tracker-card">
+          <div class="tracker-top">
+            <span class="tracker-label">Ориентировочная готовность</span>
+            <span class="tracker-timer" id="tracker-timer">15:00</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="tracker-stages" id="tracker-stages">
+            <div class="stage-item is-active" data-stage="0">
+              <span class="stage-dot"></span>
+              <span class="stage-text">Заказ принят</span>
+            </div>
+            <div class="stage-item" data-stage="1">
+              <span class="stage-dot"></span>
+              <span class="stage-text">Готовится на мангале</span>
+            </div>
+            <div class="stage-item" data-stage="2">
+              <span class="stage-dot"></span>
+              <span class="stage-text">Упаковка и выдача</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Чек и кнопка Telegram -->
+        <div class="receipt-box">
+          <pre class="receipt-text" id="receipt-text"></pre>
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="telegram-btn"
+            id="telegram-btn"
+          >
+            Отправить чек в Telegram
+          </a>
+        </div>
+
+        <button type="button" class="back-menu-btn secondary-back-btn" id="success-menu-btn">
+          Вернуться в меню
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Модальное окно выбора шаурмы -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div
+      class="modal-card"
+      id="modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="card-accent" aria-hidden="true"></div>
+
+      <button type="button" class="close-btn" id="close-modal-btn" aria-label="Закрыть карточку">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="modal-scroll">
+        <div class="product-media">
+          <img
+            src="shawarma.jpg"
+            alt="Классическая шаурма на углях"
+            class="product-img"
+            id="modal-img"
+            width="600"
+            height="338"
+            decoding="async"
+          >
+        </div>
+
+        <div class="product-body">
+          <div class="product-header">
+            <h2 class="product-title" id="modal-title">Шаурма Классическая</h2>
+            <span class="product-weight" id="modal-weight">350 г</span>
+          </div>
+          <p class="product-desc" id="modal-desc">
+            Сочное куриное филе с мангала, свежие томаты, хрустящие огурцы, пекинская капуста и фирменный соус в тонком румяном лаваше.
+          </p>
+
+          <form id="shawarma-form" class="options-form">
+            <fieldset class="option-group" id="size-group">
+              <legend class="group-label" id="size-group-label">Размер</legend>
+              <div class="dark-bar segmented-3" id="size-options" role="radiogroup" aria-label="Размер">
+                <label class="seg-option">
+                  <input type="radio" name="size" value="Мини" data-price="250">
+                  <span class="seg-pill">Мини (250 ₽)</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="size" value="Стандарт" data-price="310" checked>
+                  <span class="seg-pill">Стандарт (310 ₽)</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="size" value="Макси" data-price="390">
+                  <span class="seg-pill">Макси (390 ₽)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="option-group" id="sauce-group">
+              <legend class="group-label">Соус</legend>
+              <div class="dark-bar segmented-4" id="sauce-options" role="radiogroup" aria-label="Соус">
+                <label class="seg-option">
+                  <input type="radio" name="sauce" value="Чесночный" checked>
+                  <span class="seg-pill">Чесночный</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="sauce" value="Сырный">
+                  <span class="seg-pill">Сырный</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="sauce" value="Острый">
+                  <span class="seg-pill">Острый</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="sauce" value="Без соуса">
+                  <span class="seg-pill">Без соуса</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="option-group" id="extras-group">
+              <legend class="group-label">Дополнительно</legend>
+              <div class="dark-bar extras-list" id="extras-options">
+                <label class="extra-row">
+                  <input type="checkbox" name="extra" value="Двойное мясо" data-price="80">
+                  <span class="extra-check" aria-hidden="true"></span>
+                  <span class="extra-name">Двойное мясо</span>
+                  <span class="extra-price">+80 ₽</span>
+                </label>
+                <label class="extra-row">
+                  <input type="checkbox" name="extra" value="Халапеньо" data-price="30">
+                  <span class="extra-check" aria-hidden="true"></span>
+                  <span class="extra-name">Халапеньо</span>
+                  <span class="extra-price">+30 ₽</span>
+                </label>
+                <label class="extra-row">
+                  <input type="checkbox" name="extra" value="Сырный лаваш" data-price="30">
+                  <span class="extra-check" aria-hidden="true"></span>
+                  <span class="extra-name">Сырный лаваш</span>
+                  <span class="extra-price">+30 ₽</span>
+                </label>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="submit" form="shawarma-form" class="add-to-cart-btn" id="add-to-cart-btn">
+          Добавить в корзину за <span id="total-price">310</span> ₽
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    Добавлено в корзину
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
