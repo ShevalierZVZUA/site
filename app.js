@@ -70,23 +70,7 @@
         { label: 'Овощи', grams: '100 г' }
       ]
     },
-    {
-      id: 'shawarma-huge',
-      category: 'Шаурма',
-      name: 'Шаурма Огромная',
-      description: 'Максимальная порция для настоящего голода: двойная закладка курицы с мангала, овощи и соус в двойном лаваше.',
-      price: 410,
-      weight: '560 г',
-      image: 'images/maxi.jpg',
-      emoji: '🌯',
-      hasOptions: true,
-      optionType: 'shawarma',
-      fixedSize: true,
-      composition: [
-        { label: 'Курица', grams: '240 г' },
-        { label: 'Лаваш', grams: '140 г' },
-        { label: 'Соус', grams: '60 г' },
-        { label: 'Овощи', grams: '120 г' }
+     
       ]
     },
     {
