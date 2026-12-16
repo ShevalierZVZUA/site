@@ -12,18 +12,38 @@
 
   // ================= ЕДИНОЕ МЕНЮ =================
   const MENU_DATA = [
-    // Шаурма (hasOptions: true)
+    // Шаурма (15 позиций, hasOptions: true)
     {
-      id: 'shawarma-classic',
+      id: 'shawarma-mini',
       category: 'Шаурма',
-      name: 'Шаурма Классическая',
-      description: 'Сочное куриное филе с мангала, свежие томаты, огурцы, пекинская капуста и фирменный соус в тонком лаваше.',
-      price: 250,
+      name: 'Шаурма Мини',
+      description: 'Лёгкая порция куриного филе с мангала, свежих томатов, огурцов, капусты и фирменного соуса в румяном лаваше.',
+      price: 210,
+      weight: '280 г',
+      image: 'images/mini.jpg',
+      emoji: '🌯',
+      hasOptions: true,
+      optionType: 'shawarma',
+      fixedSize: true,
+      composition: [
+        { label: 'Курица', grams: '110 г' },
+        { label: 'Лаваш', grams: '75 г' },
+        { label: 'Соус', grams: '30 г' },
+        { label: 'Овощи', grams: '65 г' }
+      ]
+    },
+    {
+      id: 'shawarma-standard',
+      category: 'Шаурма',
+      name: 'Шаурма Стандарт',
+      description: 'Классическая порция куриного филе с мангала, свежих овощей и фирменного соуса в тонком лаваше.',
+      price: 260,
       weight: '350 г',
       image: 'images/classic.jpg',
       emoji: '🌯',
       hasOptions: true,
       optionType: 'shawarma',
+      fixedSize: true,
       composition: [
         { label: 'Курица', grams: '140 г' },
         { label: 'Лаваш', grams: '90 г' },
@@ -32,11 +52,49 @@
       ]
     },
     {
+      id: 'shawarma-maxi',
+      category: 'Шаурма',
+      name: 'Шаурма Макси',
+      description: 'Увеличенная порция сочной курицы с мангала, хрустящих овощей и фирменного соуса в большом лаваше.',
+      price: 310,
+      weight: '440 г',
+      image: 'images/maxi.jpg',
+      emoji: '🌯',
+      hasOptions: true,
+      optionType: 'shawarma',
+      fixedSize: true,
+      composition: [
+        { label: 'Курица', grams: '180 г' },
+        { label: 'Лаваш', grams: '110 г' },
+        { label: 'Соус', grams: '50 г' },
+        { label: 'Овощи', grams: '100 г' }
+      ]
+    },
+    {
+      id: 'shawarma-huge',
+      category: 'Шаурма',
+      name: 'Шаурма Огромная',
+      description: 'Максимальная порция для настоящего голода: двойная закладка курицы с мангала, овощи и соус в двойном лаваше.',
+      price: 410,
+      weight: '560 г',
+      image: 'images/maxi.jpg',
+      emoji: '🌯',
+      hasOptions: true,
+      optionType: 'shawarma',
+      fixedSize: true,
+      composition: [
+        { label: 'Курица', grams: '240 г' },
+        { label: 'Лаваш', grams: '140 г' },
+        { label: 'Соус', grams: '60 г' },
+        { label: 'Овощи', grams: '120 г' }
+      ]
+    },
+    {
       id: 'shawarma-cheese',
       category: 'Шаурма',
       name: 'Шаурма Сырная',
-      description: 'Куриное филе с мангала, двойной сырный соус, тёртый сыр, свежие овощи и хрустящий лаваш.',
-      price: 270,
+      description: 'Куриное филе с мангала, сырный соус, тёртый сыр, свежие овощи и хрустящий лаваш.',
+      price: 290,
       weight: '370 г',
       image: 'images/sirnaya.jpg',
       emoji: '🧀',
@@ -54,7 +112,7 @@
       category: 'Шаурма',
       name: 'Шаурма Острая',
       description: 'Сочная курица на углях, пикантный острый соус, халапеньо, свежие томаты, капуста и лаваш.',
-      price: 270,
+      price: 280,
       weight: '360 г',
       image: 'images/ostraya.jpg',
       emoji: '🌶️',
@@ -72,7 +130,7 @@
       category: 'Шаурма',
       name: 'Шаурма По-ливански',
       description: 'Курица гриль, картофель фри внутри, маринованные огурчики, чесночный соус и томаты в румяном лаваше.',
-      price: 280,
+      price: 290,
       weight: '380 г',
       image: 'images/po-livanski.jpg',
       emoji: '🌯',
@@ -86,25 +144,150 @@
       ]
     },
     {
-      id: 'shawarma-beef',
+      id: 'shawarma-piter',
       category: 'Шаурма',
-      name: 'Жадина Говядина',
-      description: 'Рубленая говядина с мангала, свежие овощи, красный лук, зелень и насыщенный фирменный соус.',
+      name: 'Шаурма По-питерски',
+      description: 'Сочная курица с мангала, свежие огурцы и томаты, капуста, красный лук и нежный сметанно-чесночный соус.',
+      price: 310,
+      weight: '390 г',
+      image: 'images/po-piterski.jpg',
+      emoji: '🌯',
+      hasOptions: true,
+      optionType: 'shawarma',
+      composition: [
+        { label: 'Курица', grams: '150 г' },
+        { label: 'Лаваш', grams: '90 г' },
+        { label: 'Соус', grams: '50 г' },
+        { label: 'Овощи', grams: '100 г' }
+      ]
+    },
+    {
+      id: 'shawarma-italian',
+      category: 'Шаурма',
+      name: 'Шаурма По-итальянски',
+      description: 'Курица гриль, сыр моцарелла, томаты, итальянские травы, пекинская капуста и томатно-чесночный соус.',
       price: 350,
       weight: '400 г',
+      image: 'images/po-italian.jpg',
+      emoji: '🇮🇹',
+      hasOptions: true,
+      optionType: 'shawarma',
+      composition: [
+        { label: 'Курица', grams: '145 г' },
+        { label: 'Сыр моцарелла', grams: '45 г' },
+        { label: 'Лаваш', grams: '90 г' },
+        { label: 'Овощи и соус', grams: '120 г' }
+      ]
+    },
+    {
+      id: 'shawarma-mushroom',
+      category: 'Шаурма',
+      name: 'Шаурма Грибная поляна',
+      description: 'Курица с мангала, обжаренные шампиньоны, сыр, свежие овощи и нежный сливочно-чесночный соус.',
+      price: 310,
+      weight: '390 г',
+      image: 'images/grib polyana.jpg',
+      emoji: '🍄',
+      hasOptions: true,
+      optionType: 'shawarma',
+      composition: [
+        { label: 'Курица', grams: '130 г' },
+        { label: 'Шампиньоны', grams: '60 г' },
+        { label: 'Лаваш', grams: '90 г' },
+        { label: 'Овощи и соус', grams: '110 г' }
+      ]
+    },
+    {
+      id: 'shawarma-caesar',
+      category: 'Шаурма',
+      name: 'Шаурма Цезарь',
+      description: 'Куриное филе гриль, хрустящий салат айсберг, томаты черри, сыр пармезан и классический соус Цезарь.',
+      price: 310,
+      weight: '370 г',
+      image: 'images/cezar.jpg',
+      emoji: '🥗',
+      hasOptions: true,
+      optionType: 'shawarma',
+      composition: [
+        { label: 'Курица', grams: '140 г' },
+        { label: 'Сыр и айсберг', grams: '90 г' },
+        { label: 'Лаваш', grams: '90 г' },
+        { label: 'Соус Цезарь', grams: '50 г' }
+      ]
+    },
+    {
+      id: 'shawarma-seafood',
+      category: 'Шаурма',
+      name: 'Шаурма Кальмар Креветыч',
+      description: 'Обжаренные креветки и кольца кальмара, свежий салат, огурцы, томаты и нежный сливочно-чесночный соус.',
+      price: 360,
+      weight: '370 г',
+      image: 'images/kalmar-krevetych.jpg',
+      emoji: '🦐',
+      hasOptions: true,
+      optionType: 'shawarma',
+      composition: [
+        { label: 'Креветки и кальмар', grams: '140 г' },
+        { label: 'Лаваш', grams: '90 г' },
+        { label: 'Соус', grams: '45 г' },
+        { label: 'Овощи', grams: '95 г' }
+      ]
+    },
+    {
+      id: 'shawarma-fish',
+      category: 'Шаурма',
+      name: 'Шаурма Фиш',
+      description: 'Хрустящее рыбное филе в панировке, свежие огурцы, томаты, салат и фирменный соус тартар в лаваше.',
+      price: 310,
+      weight: '360 г',
+      image: 'images/fish.jpg',
+      emoji: '🐟',
+      hasOptions: true,
+      optionType: 'shawarma',
+      composition: [
+        { label: 'Рыбное филе', grams: '140 г' },
+        { label: 'Лаваш', grams: '90 г' },
+        { label: 'Соус тартар', grams: '45 г' },
+        { label: 'Овощи', grams: '85 г' }
+      ]
+    },
+    {
+      id: 'shawarma-beef',
+      category: 'Шаурма',
+      name: 'Шаурма Жадина Говядина',
+      description: 'Рубленая говядина с мангала, свежие овощи, красный лук, зелень и насыщенный фирменный соус.',
+      price: 410,
+      weight: '410 г',
       image: 'images/zhadina.jpg',
       emoji: '🥩',
       hasOptions: true,
       optionType: 'shawarma',
       composition: [
-        { label: 'Говядина', grams: '160 г' },
+        { label: 'Говядина', grams: '165 г' },
         { label: 'Лаваш', grams: '90 г' },
         { label: 'Соус', grams: '45 г' },
-        { label: 'Овощи', grams: '105 г' }
+        { label: 'Овощи', grams: '110 г' }
+      ]
+    },
+    {
+      id: 'shawarma-veg',
+      category: 'Шаурма',
+      name: 'Шаурма Вегетарианская',
+      description: 'Свежие томаты, хрустящие огурцы, пекинская капуста, болгарский перец, зелень и соус в румяном лаваше.',
+      price: 210,
+      weight: '320 г',
+      image: 'images/vegetarian.jpg',
+      emoji: '🥬',
+      hasOptions: true,
+      optionType: 'shawarma',
+      composition: [
+        { label: 'Свежие овощи', grams: '185 г' },
+        { label: 'Лаваш', grams: '90 г' },
+        { label: 'Соус', grams: '45 г' }
       ]
     },
 
-    // Бургеры (hasOptions: true)
+    // Бургеры (6 позиций, hasOptions: true)
     {
       id: 'burger-hamburger',
       category: 'Бургеры',
@@ -142,11 +325,29 @@
       ]
     },
     {
+      id: 'burger-egg',
+      category: 'Бургеры',
+      name: 'Яйцебургер',
+      description: 'Сочная говяжья котлета, жареное яйцо, сыр Чеддер, свежие томаты, огурцы и сливочный соус на булочке бриошь.',
+      price: 410,
+      weight: '295 г',
+      image: 'images/yaiceburger.jpg',
+      emoji: '🍳',
+      hasOptions: true,
+      optionType: 'burger',
+      composition: [
+        { label: 'Котлета говяжья', grams: '120 г' },
+        { label: 'Яйцо и сыр', grams: '65 г' },
+        { label: 'Булочка бриошь', grams: '65 г' },
+        { label: 'Овощи и соус', grams: '45 г' }
+      ]
+    },
+    {
       id: 'burger-spicy',
       category: 'Бургеры',
       name: 'Острый перчик',
       description: 'Говяжья котлета, острый перчик халапеньо, сыр Чеддер, салат айсберг и огненный соус чили.',
-      price: 460,
+      price: 440,
       weight: '290 г',
       image: 'images/ostriy-perchik.jpg',
       emoji: '🌶️',
@@ -164,7 +365,7 @@
       category: 'Бургеры',
       name: 'Фирменный «Сытый папа»',
       description: 'Большая котлета из мраморной говядины, хрустящий бекон, двойной Чеддер, томаты и секретный соус.',
-      price: 550,
+      price: 440,
       weight: '340 г',
       image: 'images/sitiy-papa.jpg',
       emoji: '👑',
@@ -196,13 +397,13 @@
       ]
     },
 
-    // Фритюр и закуски (hasOptions: false)
+    // Фритюр и закуски (9 позиций, hasOptions: false)
     {
       id: 'fries-classic',
       category: 'Фритюр и закуски',
       name: 'Картофель фри',
       description: 'Золотистый хрустящий картофель фри с морской солью, подаётся горячим.',
-      price: 150,
+      price: 170,
       weight: '150 г',
       image: 'images/kartoshka-free.jpg',
       emoji: '🍟',
@@ -213,11 +414,26 @@
       ]
     },
     {
+      id: 'fries-country',
+      category: 'Фритюр и закуски',
+      name: 'Картофель по-деревенски',
+      description: 'Ароматные дольки картофеля с кожурой и пряными травами, обжаренные до золотистой корочки.',
+      price: 180,
+      weight: '160 г',
+      image: 'images/kartoshka.jpg',
+      emoji: '🥔',
+      hasOptions: false,
+      composition: [
+        { label: 'Картофель дольками', grams: '155 г' },
+        { label: 'Специи', grams: '5 г' }
+      ]
+    },
+    {
       id: 'fries-nuggets',
       category: 'Фритюр и закуски',
       name: 'Наггетсы 9 шт',
       description: 'Нежное куриное филе в хрустящей золотистой панировке — 9 сочных кусочков.',
-      price: 190,
+      price: 250,
       weight: '180 г',
       image: 'images/naggets9.jpg',
       emoji: '🍗',
@@ -243,11 +459,41 @@
       ]
     },
     {
+      id: 'fries-squid-rings',
+      category: 'Фритюр и закуски',
+      name: 'Кольца кальмаров',
+      description: 'Нежные кольца кальмара в хрустящем золотистом кляре.',
+      price: 220,
+      weight: '150 г',
+      image: 'images/kol`ca.jpg',
+      emoji: '🦑',
+      hasOptions: false,
+      composition: [
+        { label: 'Кольца кальмара', grams: '110 г' },
+        { label: 'Кляр', grams: '40 г' }
+      ]
+    },
+    {
+      id: 'fries-shrimp',
+      category: 'Фритюр и закуски',
+      name: 'Креветки фри',
+      description: 'Крупные тигровые креветки в лёгкой хрустящей панировке.',
+      price: 320,
+      weight: '140 г',
+      image: 'images/krevetki.jpg',
+      emoji: '🍤',
+      hasOptions: false,
+      composition: [
+        { label: 'Креветки', grams: '105 г' },
+        { label: 'Панировка', grams: '35 г' }
+      ]
+    },
+    {
       id: 'fries-cheese-sticks',
       category: 'Фритюр и закуски',
       name: 'Сырные палочки',
       description: 'Тянущийся сыр моцарелла в хрустящей золотистой панировке.',
-      price: 260,
+      price: 280,
       weight: '170 г',
       image: 'images/sir palochki.jpg',
       emoji: '🧀',
@@ -262,7 +508,7 @@
       category: 'Фритюр и закуски',
       name: 'Крылышки острые',
       description: 'Аппетитные куриные крылышки в острой хрустящей глазури.',
-      price: 290,
+      price: 350,
       weight: '240 г',
       image: 'images/krilishki.jpg',
       emoji: '🔥',
@@ -272,8 +518,22 @@
         { label: 'Острый маринад', grams: '40 г' }
       ]
     },
+    {
+      id: 'fries-sauce',
+      category: 'Фритюр и закуски',
+      name: 'Соус порционный',
+      description: 'Фирменный соус на выбор к картофелю фри или закускам в индивидуальной упаковке.',
+      price: 50,
+      weight: '40 г',
+      image: 'images/sous.jpg',
+      emoji: '🥣',
+      hasOptions: false,
+      composition: [
+        { label: 'Соус', grams: '40 г' }
+      ]
+    },
 
-    // Напитки (hasOptions: false)
+    // Напитки (5 позиций, hasOptions: false)
     {
       id: 'drink-cola',
       category: 'Напитки',
@@ -289,11 +549,26 @@
       ]
     },
     {
+      id: 'drink-americano',
+      category: 'Напитки',
+      name: 'Американо 300 мл',
+      description: 'Насыщенный чёрный кофе с мягким сбалансированным вкусом.',
+      price: 160,
+      weight: '300 мл',
+      image: 'images/americano.jpg',
+      emoji: '☕',
+      hasOptions: false,
+      composition: [
+        { label: 'Эспрессо', grams: '60 мл' },
+        { label: 'Вода', grams: '240 мл' }
+      ]
+    },
+    {
       id: 'drink-cappuccino',
       category: 'Напитки',
-      name: 'Капучино',
+      name: 'Капучино 300 мл',
       description: 'Классический эспрессо с нежной молочной пенкой из свежеобжаренных зёрен.',
-      price: 150,
+      price: 160,
       weight: '300 мл',
       image: 'images/capuchino.jpg',
       emoji: '☕',
@@ -304,33 +579,33 @@
       ]
     },
     {
+      id: 'drink-vanilla-cappuccino',
+      category: 'Напитки',
+      name: 'Ванильный капучино 300 мл',
+      description: 'Ароматный капучино с нежным ванильным сиропом и пышной молочной пенкой.',
+      price: 160,
+      weight: '300 мл',
+      image: 'images/vanil-capuchino.jpg',
+      emoji: '☕',
+      hasOptions: false,
+      composition: [
+        { label: 'Эспрессо и сироп', grams: '80 мл' },
+        { label: 'Молоко и пенка', grams: '220 мл' }
+      ]
+    },
+    {
       id: 'drink-latte',
       category: 'Напитки',
-      name: 'Латте',
+      name: 'Латте 300 мл',
       description: 'Мягкий кофейный напиток с большим количеством тёплого взбитого молока.',
       price: 160,
-      weight: '350 мл',
+      weight: '300 мл',
       image: 'images/latte.jpg',
       emoji: '🥛',
       hasOptions: false,
       composition: [
         { label: 'Эспрессо', grams: '60 мл' },
-        { label: 'Молоко', grams: '290 мл' }
-      ]
-    },
-    {
-      id: 'drink-americano',
-      category: 'Напитки',
-      name: 'Американо',
-      description: 'Насыщенный чёрный кофе с мягким сбалансированным вкусом.',
-      price: 130,
-      weight: '250 мл',
-      image: 'images/americano.jpg',
-      emoji: '☕',
-      hasOptions: false,
-      composition: [
-        { label: 'Эспрессо', grams: '60 мл' },
-        { label: 'Вода', grams: '190 мл' }
+        { label: 'Молоко', grams: '240 мл' }
       ]
     }
   ];
@@ -356,6 +631,7 @@
   const modalTitleEl = document.getElementById('modal-title');
   const modalWeightEl = document.getElementById('modal-weight');
   const modalDescEl = document.getElementById('modal-desc');
+  const sizeGroupEl = document.getElementById('size-group');
   const sizeGroupLabelEl = document.getElementById('size-group-label');
   const sizeOptionsEl = document.getElementById('size-options');
   const sauceOptionsEl = document.getElementById('sauce-options');
@@ -461,7 +737,7 @@
         ? `<img src="${item.image}" alt="${item.name}" class="menu-card-img" loading="lazy" decoding="async">`
         : `<div class="menu-card-placeholder" aria-hidden="true">${item.emoji || '🍽️'}</div>`;
 
-      const pricePrefix = item.hasOptions && item.optionType === 'shawarma' ? 'от ' : '';
+      const pricePrefix = item.hasOptions && item.optionType === 'shawarma' && !item.fixedSize ? 'от ' : '';
       const btnText = item.hasOptions ? 'Выбрать' : '+ В корзину';
 
       card.innerHTML = `
@@ -535,6 +811,7 @@
     modalDescEl.textContent = item.description;
 
     if (isBurger) {
+      sizeGroupEl.hidden = false;
       sizeGroupLabelEl.textContent = 'Котлета / Размер';
       sizeOptionsEl.className = 'dark-bar segmented-2';
       sizeOptionsEl.innerHTML = `
@@ -588,6 +865,7 @@
         </label>
       `;
     } else {
+      sizeGroupEl.hidden = Boolean(item.fixedSize);
       sizeGroupLabelEl.textContent = 'Размер';
       sizeOptionsEl.className = 'dark-bar segmented-3';
       sizeOptionsEl.innerHTML = `
@@ -649,7 +927,11 @@
 
   function calculateModalTotal() {
     const selectedSize = form.querySelector('input[name="size"]:checked');
-    const basePrice = selectedSize ? Number(selectedSize.dataset.price) : 0;
+    const basePrice = currentModalItem.fixedSize
+      ? currentModalItem.price
+      : selectedSize
+      ? Number(selectedSize.dataset.price)
+      : 0;
 
     let extrasPrice = 0;
     form.querySelectorAll('input[name="extra"]:checked').forEach((checkbox) => {
@@ -677,6 +959,20 @@
         list.push({ label: 'Бекон', grams: '30 г' });
       }
       list.push({ label: 'Соус', grams: sauce });
+      return list;
+    }
+
+    if (item.fixedSize) {
+      const list = item.composition.map((entry) => ({ ...entry }));
+      if (extras.includes('Двойное мясо')) {
+        list.push({ label: 'Двойное мясо', grams: '+70 г' });
+      }
+      if (extras.includes('Сырный лаваш')) {
+        list.push({ label: 'Сырный лаваш', grams: 'да' });
+      }
+      if (extras.includes('Халапеньо')) {
+        list.push({ label: 'Халапеньо', grams: '25 г' });
+      }
       return list;
     }
 
@@ -1201,7 +1497,11 @@
     const extras = Array.from(form.querySelectorAll('input[name="extra"]:checked')).map(
       (item) => item.value
     );
-    const size = sizeInput ? sizeInput.value : 'Стандарт';
+    const size = currentModalItem.fixedSize
+      ? 'Стандарт'
+      : sizeInput
+      ? sizeInput.value
+      : 'Стандарт';
     const sauce = sauceInput ? sauceInput.value : '';
 
     addItemToCart({
