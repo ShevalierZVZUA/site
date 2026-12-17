@@ -6,8 +6,8 @@
     hours: 'Ежедневно 10:00–23:00',
     phone: '+7 (906) 622-65-38',
     phoneHref: 'tel:+79066226538',
-    telegramUsername: 'sitiy_papa_bot',
-    sbpDetails: 'Перевод по СБП на +7 (906) 622-65-38 (кафе «Сытый папа»)'
+    telegramUsername: 'GODLawliet',
+    sbpDetails: 'Тестовый реквезит'
   };
 
   // ================= ЕДИНОЕ МЕНЮ =================
