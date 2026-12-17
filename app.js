@@ -6,7 +6,7 @@
     hours: 'Ежедневно 10:00–23:00',
     phone: '+7 (906) 622-65-38',
     phoneHref: 'tel:+79066226538',
-    telegramUsername: 'GODLawliet',
+    telegramUsername: '+7 931 219 6745',
     sbpDetails: 'Тестовый реквезит'
   };
 
