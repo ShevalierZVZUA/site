@@ -7,8 +7,8 @@
     phone: '+7 (906) 622-65-38',
     phoneHref: 'tel:+79066226538',
     telegramUsername: 'GODLawliet',
-    telegramBotToken: '9279482960:AAFjwqJ8VU8HKvLn2JiPw9at2Q2YHURIcos',
-    telegramChatId: '5809104589',
+    vkUserId: '691651312',
+    vkAccessToken: 'vk1.a.RwqELMLk7QFIaBFQVQ_RHVC7FVRDcCy501Q2c0oU_k5UlDean_NC50eQpSdnOaoJbusG9Q_1rLc5NzsG-mXiVwLLJ8Cz7hOvG1ftMHNFjzvqXYbBeSbmp9HHded1ao_ZatPUwNlAx74uwgawEvNHzZdod8ZsSDx-rg2ey-Y9ze-VmCAsbOKS5wNUU1w_vqIDFsLgXgNckcCRCRxN2Z9b8A',
     sbpDetails: 'Тестовый реквезит'
   };
 
@@ -1366,14 +1366,27 @@
     }, 1000);
   }
 
-  function escapeHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
+  let activeVkScript = null;
+  let vkTimeoutTimer = null;
+
+  function cleanupVkRequest() {
+    if (vkTimeoutTimer) {
+      clearTimeout(vkTimeoutTimer);
+      vkTimeoutTimer = null;
+    }
+    if (activeVkScript && activeVkScript.parentNode) {
+      activeVkScript.parentNode.removeChild(activeVkScript);
+    }
+    activeVkScript = null;
   }
 
-  checkoutForm.addEventListener('submit', async (event) => {
+  function resetSubmitButton() {
+    submitOrderBtn.disabled = false;
+    submitOrderBtn.textContent = 'Оформить заказ';
+    updateSubmitState();
+  }
+
+  checkoutForm.addEventListener('submit', (event) => {
     event.preventDefault();
 
     if (getPhoneDigitsCount() !== 11) {
@@ -1405,8 +1418,13 @@
     const itemsLines = cart
       .map((item, idx) => {
         const extras = item.extras.length ? ` + ${item.extras.join(', ')}` : '';
+        const saucePart = item.sauce
+          ? item.sauce === 'Без соуса'
+            ? ', Без соуса'
+            : `, ${item.sauce} соус`
+          : '';
         const optPart = item.size
-          ? ` (${item.size}${item.sauce ? `, ${item.sauce}` : ''}${extras})`
+          ? ` (${item.size}${saucePart}${extras})`
           : item.weight
           ? ` (${item.weight})`
           : '';
@@ -1432,35 +1450,18 @@
       .filter(Boolean)
       .join('\n');
 
-    const tgItemsHtml = cart
-      .map((item, idx) => {
-        const extras = item.extras.length ? ` + ${escapeHtml(item.extras.join(', '))}` : '';
-        const saucePart = item.sauce
-          ? item.sauce === 'Без соуса'
-            ? ', Без соуса'
-            : `, ${escapeHtml(item.sauce)} соус`
-          : '';
-        const optPart = item.size
-          ? ` (${escapeHtml(item.size)}${saucePart}${extras})`
-          : item.weight
-          ? ` (${escapeHtml(item.weight)})`
-          : '';
-        return `${idx + 1}. <b>${escapeHtml(item.name)}</b>${optPart} × ${item.qty} — <b>${item.unitPrice * item.qty} ₽</b>`;
-      })
-      .join('\n');
-
-    const tgMessage = [
-      `<b>🔥 Новый заказ #${orderNum}</b>`,
+    const orderText = [
+      `🔥 Новый заказ #${orderNum}`,
       ``,
-      tgItemsHtml,
+      itemsLines,
       ``,
-      `💰 <b>Итого: ${totalSum} ₽</b>`,
-      `📦 Получение: <b>${escapeHtml(deliveryType)}</b>`,
-      deliveryType === 'Доставка' ? `📍 Адрес: <b>${escapeHtml(address)}</b>` : null,
-      `⏰ Время готовности: <b>${escapeHtml(readyTime)}</b>`,
-      `📞 Телефон: <b>${escapeHtml(phone)}</b>`,
-      `💳 Оплата: <b>${escapeHtml(paymentType)}</b>`,
-      wishes ? `💬 Комментарий: ${escapeHtml(wishes)}` : null
+      `💰 Итого: ${totalSum} ₽`,
+      `📦 Получение: ${deliveryType}`,
+      deliveryType === 'Доставка' ? `📍 Адрес: ${address}` : null,
+      `⏰ Время готовности: ${readyTime}`,
+      `📞 Телефон: ${phone}`,
+      `💳 Оплата: ${paymentType}`,
+      wishes ? `💬 Комментарий: ${wishes}` : null
     ]
       .filter((line) => line !== null)
       .join('\n');
@@ -1470,46 +1471,57 @@
     submitOrderBtn.classList.add('is-disabled');
     submitOrderBtn.setAttribute('aria-disabled', 'true');
 
-    try {
-      const response = await fetch(
-        `https://api.telegram.org/bot${CONFIG.telegramBotToken}/sendMessage`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: CONFIG.telegramChatId,
-            text: tgMessage,
-            parse_mode: 'HTML'
-          })
-        }
-      );
+    cleanupVkRequest();
 
-      const result = await response.json().catch(() => null);
-      if (!response.ok || !result || !result.ok) {
-        throw new Error('Telegram API error');
+    window.vkOrderCallback = function (data) {
+      cleanupVkRequest();
+
+      if (data && data.response) {
+        localStorage.setItem(LAST_ORDER_KEY, String(Date.now()));
+
+        orderNumberEl.textContent = `#${orderNum}`;
+        receiptTextEl.textContent = receiptLines;
+
+        sbpBox.hidden = !isSbp;
+        sbpAmountValue.textContent = `${totalSum} ₽`;
+
+        cart.length = 0;
+        updateCartCounter();
+        isOrderSuccessView = true;
+        renderCart();
+        startTracker();
+        cartOverlay.scrollTo({ top: 0, behavior: 'smooth' });
+        resetSubmitButton();
+      } else {
+        showToast('Не удалось отправить заказ в ВК. Проверьте настройки или позвоните нам.');
+        resetSubmitButton();
       }
+    };
 
-      localStorage.setItem(LAST_ORDER_KEY, String(Date.now()));
+    const script = document.createElement('script');
+    script.src =
+      `https://api.vk.com/method/messages.send` +
+      `?user_id=${encodeURIComponent(CONFIG.vkUserId)}` +
+      `&random_id=${Date.now()}` +
+      `&message=${encodeURIComponent(orderText)}` +
+      `&access_token=${encodeURIComponent(CONFIG.vkAccessToken)}` +
+      `&v=5.199` +
+      `&callback=vkOrderCallback`;
 
-      orderNumberEl.textContent = `#${orderNum}`;
-      receiptTextEl.textContent = receiptLines;
+    script.onerror = function () {
+      cleanupVkRequest();
+      showToast('Ошибка сети при отправке заказа. Попробуйте ещё раз или позвоните нам.');
+      resetSubmitButton();
+    };
 
-      sbpBox.hidden = !isSbp;
-      sbpAmountValue.textContent = `${totalSum} ₽`;
+    vkTimeoutTimer = setTimeout(() => {
+      cleanupVkRequest();
+      showToast('Превышено время ожидания ответа от ВК. Попробуйте ещё раз.');
+      resetSubmitButton();
+    }, 10000);
 
-      cart.length = 0;
-      updateCartCounter();
-      isOrderSuccessView = true;
-      renderCart();
-      startTracker();
-      cartOverlay.scrollTo({ top: 0, behavior: 'smooth' });
-    } catch (error) {
-      showToast('Не удалось отправить заказ. Проверьте интернет или позвоните нам.');
-    } finally {
-      submitOrderBtn.disabled = false;
-      submitOrderBtn.textContent = 'Оформить заказ';
-      updateSubmitState();
-    }
+    activeVkScript = script;
+    document.body.appendChild(script);
   });
 
   // ================= ОБРАБОТЧИКИ СОБЫТИЙ =================
