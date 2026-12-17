@@ -6,7 +6,9 @@
     hours: 'Ежедневно 10:00–23:00',
     phone: '+7 (906) 622-65-38',
     phoneHref: 'tel:+79066226538',
-    telegramUsername: '+7 931 219 6745',
+    telegramUsername: 'GODLawliet',
+    telegramBotToken: '9279482960:AAFjwqJ8VU8HKvLn2JiPw9at2Q2YHURIcos',
+    telegramChatId: '5809104589',
     sbpDetails: 'Тестовый реквезит'
   };
 
@@ -17,7 +19,7 @@
       id: 'shawarma-mini',
       category: 'Шаурма',
       name: 'Шаурма Мини',
-      description: 'Курочка на огне, капуста, маринованные огурцы, морковь по-корейски, красный лук, сливочный соус.',
+      description: 'Лёгкая порция куриного филе с мангала, свежих томатов, огурцов, капусты и фирменного соуса в румяном лаваше.',
       price: 210,
       weight: '280 г',
       image: 'images/mini.jpg',
@@ -36,8 +38,8 @@
       id: 'shawarma-standard',
       category: 'Шаурма',
       name: 'Шаурма Стандарт',
-      description: 'Курочка на огне, капуста, маринованные огурцы, морковь по-корейски, красный лук, сливочный соус.',
-      price: 290,
+      description: 'Классическая порция куриного филе с мангала, свежих овощей и фирменного соуса в тонком лаваше.',
+      price: 260,
       weight: '350 г',
       image: 'images/classic.jpg',
       emoji: '🌯',
@@ -55,8 +57,8 @@
       id: 'shawarma-maxi',
       category: 'Шаурма',
       name: 'Шаурма Макси',
-      description: 'Курочка на огне, капуста, маринованные огурцы, морковь по-корейски, красный лук, сливочный соус.',
-      price: 390,
+      description: 'Увеличенная порция сочной курицы с мангала, хрустящих овощей и фирменного соуса в большом лаваше.',
+      price: 310,
       weight: '440 г',
       image: 'images/maxi.jpg',
       emoji: '🌯',
@@ -74,8 +76,8 @@
       id: 'shawarma-cheese',
       category: 'Шаурма',
       name: 'Шаурма Сырная',
-      description: 'Курочка на огне, сыр чеддер, капуста, маринованные огурцы, морковь по-корейски, красный лук, сливочный соус.',
-      price: 310,
+      description: 'Куриное филе с мангала, сырный соус, тёртый сыр, свежие овощи и хрустящий лаваш.',
+      price: 290,
       weight: '370 г',
       image: 'images/sirnaya.jpg',
       emoji: '🧀',
@@ -92,8 +94,8 @@
       id: 'shawarma-spicy',
       category: 'Шаурма',
       name: 'Шаурма Острая',
-      description: 'Курочка на огне, перец халапеньо, капуста, маринованные огурцы, морковь по-корейски, красный лук, сливочный соус.',
-      price: 310,
+      description: 'Сочная курица на углях, пикантный острый соус, халапеньо, свежие томаты, капуста и лаваш.',
+      price: 280,
       weight: '360 г',
       image: 'images/ostraya.jpg',
       emoji: '🌶️',
@@ -110,8 +112,8 @@
       id: 'shawarma-lebanese',
       category: 'Шаурма',
       name: 'Шаурма По-ливански',
-      description: 'Курочка на огне, картофель фри, капуста, маринованные огурцы, морковь по-корейски, красный лук, сливочный соус..',
-      price: 310,
+      description: 'Курица гриль, картофель фри внутри, маринованные огурчики, чесночный соус и томаты в румяном лаваше.',
+      price: 290,
       weight: '380 г',
       image: 'images/po-livanski.jpg',
       emoji: '🌯',
@@ -128,7 +130,7 @@
       id: 'shawarma-piter',
       category: 'Шаурма',
       name: 'Шаурма По-питерски',
-      description: 'Курочка на огне, сыр чеддер, капуста, свежие овощи, красный лук, сливочный соус.',
+      description: 'Сочная курица с мангала, свежие огурцы и томаты, капуста, красный лук и нежный сметанно-чесночный соус.',
       price: 310,
       weight: '390 г',
       image: 'images/po-piterski.jpg',
@@ -146,7 +148,7 @@
       id: 'shawarma-italian',
       category: 'Шаурма',
       name: 'Шаурма По-итальянски',
-      description: 'Курочка на огне, сыр моцарелла, капуста, маслины, красный лук, морковь по-корейски, сливочный соус.',
+      description: 'Курица гриль, сыр моцарелла, томаты, итальянские травы, пекинская капуста и томатно-чесночный соус.',
       price: 350,
       weight: '400 г',
       image: 'images/po-italian.jpg',
@@ -164,7 +166,7 @@
       id: 'shawarma-mushroom',
       category: 'Шаурма',
       name: 'Шаурма Грибная поляна',
-      description: 'Курочка на огне, картофель фри, маринованные шампиньоны, маринованные вешенки, капуста, морковь по-корейски, красный лук, сливочный соус.',
+      description: 'Курица с мангала, обжаренные шампиньоны, сыр, свежие овощи и нежный сливочно-чесночный соус.',
       price: 310,
       weight: '390 г',
       image: 'images/grib polyana.jpg',
@@ -182,7 +184,7 @@
       id: 'shawarma-caesar',
       category: 'Шаурма',
       name: 'Шаурма Цезарь',
-      description: 'Курочка на огне, сухарики, капуста, сыр чеддер, свежие помидоры, красный лук, сливочный соус.',
+      description: 'Куриное филе гриль, хрустящий салат айсберг, томаты черри, сыр пармезан и классический соус Цезарь.',
       price: 310,
       weight: '370 г',
       image: 'images/cezar.jpg',
@@ -200,7 +202,7 @@
       id: 'shawarma-seafood',
       category: 'Шаурма',
       name: 'Шаурма Кальмар Креветыч',
-      description: 'Кальмары фри, креветки фри, капуста, свежие огурцы, красный лук, морковь по-корейски, сливочный соус.',
+      description: 'Обжаренные креветки и кольца кальмара, свежий салат, огурцы, томаты и нежный сливочно-чесночный соус.',
       price: 360,
       weight: '370 г',
       image: 'images/kalmar-krevetych.jpg',
@@ -218,7 +220,7 @@
       id: 'shawarma-fish',
       category: 'Шаурма',
       name: 'Шаурма Фиш',
-      description: 'Филе трески, свежие огурцы, красный лук, морковь по-корейски, капуста, сыр чеддер, сливочный соус.',
+      description: 'Хрустящее рыбное филе в панировке, свежие огурцы, томаты, салат и фирменный соус тартар в лаваше.',
       price: 310,
       weight: '360 г',
       image: 'images/fish.jpg',
@@ -236,7 +238,7 @@
       id: 'shawarma-beef',
       category: 'Шаурма',
       name: 'Шаурма Жадина Говядина',
-      description: 'Сочная говядина на гриле в сливочном соусе, сыр чеддер, бекон, листья салата, лук фри, красный лук, огурцы маринованные, свежие помидоры.',
+      description: 'Рубленая говядина с мангала, свежие овощи, красный лук, зелень и насыщенный фирменный соус.',
       price: 410,
       weight: '410 г',
       image: 'images/zhadina.jpg',
@@ -254,7 +256,7 @@
       id: 'shawarma-veg',
       category: 'Шаурма',
       name: 'Шаурма Вегетарианская',
-      description: 'Картофель фри, капуста, маринованные огурцы, морковь по-корейски, красный лук, сливочный соус.',
+      description: 'Свежие томаты, хрустящие огурцы, пекинская капуста, болгарский перец, зелень и соус в румяном лаваше.',
       price: 210,
       weight: '320 г',
       image: 'images/vegetarian.jpg',
@@ -273,7 +275,7 @@
       id: 'burger-hamburger',
       category: 'Бургеры',
       name: 'Гамбургер',
-      description: '100% говядина, сыр чеддер, бекон, маринованные огурцы, свежие помидоры, красный лук, лук фри, листья салата, фирменные соуса.',
+      description: 'Сочная говяжья котлета на гриле, мягкая булочка бриошь, маринованный огурчик, томаты и фирменный соус.',
       price: 410,
       weight: '260 г',
       image: 'images/gamburger.jpg',
@@ -291,7 +293,7 @@
       id: 'burger-cheeseburger',
       category: 'Бургеры',
       name: 'Чизбургер',
-      description: '100% говядина, тройной сыр чеддер, бекон, маринованные огурцы, свежие помидоры, красный лук, лук фри, листья салата, фирменные соуса.',
+      description: 'Говяжья котлета гриль, два ломтика расплавленного сыра Чеддер, маринованные огурцы, лук и соус.',
       price: 440,
       weight: '280 г',
       image: 'images/chizburger.jpg',
@@ -309,7 +311,7 @@
       id: 'burger-egg',
       category: 'Бургеры',
       name: 'Яйцебургер',
-      description: '100% говядина, жареное яцйо, сыр чеддер, маринованные огурцы, свежие помидоры, красный лук, лук фри, листья салата, фирменные соуса.',
+      description: 'Сочная говяжья котлета, жареное яйцо, сыр Чеддер, свежие томаты, огурцы и сливочный соус на булочке бриошь.',
       price: 410,
       weight: '295 г',
       image: 'images/yaiceburger.jpg',
@@ -327,7 +329,7 @@
       id: 'burger-spicy',
       category: 'Бургеры',
       name: 'Острый перчик',
-      description: '100% говядина, перец халапеньо, сыр чеддер, бекон, маринованные огурцы, свежие помидоры, красный лук, лук фри, листья салата, фирменные соуса.',
+      description: 'Говяжья котлета, острый перчик халапеньо, сыр Чеддер, салат айсберг и огненный соус чили.',
       price: 440,
       weight: '290 г',
       image: 'images/ostriy-perchik.jpg',
@@ -345,7 +347,7 @@
       id: 'burger-signature',
       category: 'Бургеры',
       name: 'Фирменный «Сытый папа»',
-      description: '100% говядина, сыр чеддер, бекон, маринованные огурцы, свежие помидоры, красный лук, лук фри, листья салата, фирменные соуса.',
+      description: 'Большая котлета из мраморной говядины, хрустящий бекон, двойной Чеддер, томаты и секретный соус.',
       price: 440,
       weight: '340 г',
       image: 'images/sitiy-papa.jpg',
@@ -383,7 +385,7 @@
       id: 'fries-classic',
       category: 'Фритюр и закуски',
       name: 'Картофель фри',
-      description: 'Хрустящая картошка фри обжаренная до золотистой корочки.',
+      description: 'Золотистый хрустящий картофель фри с морской солью, подаётся горячим.',
       price: 170,
       weight: '150 г',
       image: 'images/kartoshka-free.jpg',
@@ -413,7 +415,7 @@
       id: 'fries-nuggets',
       category: 'Фритюр и закуски',
       name: 'Наггетсы 9 шт',
-      description: 'Нежное куриное филе в хрустящей золотистой панировке - 9 сочных кусочков.',
+      description: 'Нежное куриное филе в хрустящей золотистой панировке — 9 сочных кусочков.',
       price: 250,
       weight: '180 г',
       image: 'images/naggets9.jpg',
@@ -427,9 +429,9 @@
     {
       id: 'fries-strips',
       category: 'Фритюр и закуски',
-      name: 'Рыбные стрипсы',
-      description: 'Сочные полоски рыбного филе в пикантной хрустящей корочке.',
-      price: 250,
+      name: 'Стрипсы куриные',
+      description: 'Сочные полоски куриного филе в пикантной хрустящей корочке.',
+      price: 240,
       weight: '200 г',
       image: 'images/strips.jpg',
       emoji: '🍗',
@@ -444,7 +446,7 @@
       category: 'Фритюр и закуски',
       name: 'Кольца кальмаров',
       description: 'Нежные кольца кальмара в хрустящем золотистом кляре.',
-      price: 250,
+      price: 220,
       weight: '150 г',
       image: 'images/kol`ca.jpg',
       emoji: '🦑',
@@ -459,7 +461,7 @@
       category: 'Фритюр и закуски',
       name: 'Креветки фри',
       description: 'Крупные тигровые креветки в лёгкой хрустящей панировке.',
-      price: 350,
+      price: 320,
       weight: '140 г',
       image: 'images/krevetki.jpg',
       emoji: '🍤',
@@ -487,7 +489,7 @@
     {
       id: 'fries-wings',
       category: 'Фритюр и закуски',
-      name: 'Куриные крылышки',
+      name: 'Крылышки острые',
       description: 'Аппетитные куриные крылышки в острой хрустящей глазури.',
       price: 350,
       weight: '240 г',
@@ -518,7 +520,7 @@
     {
       id: 'drink-cola',
       category: 'Напитки',
-      name: 'Кола',
+      name: 'Кола 0.5 л',
       description: 'Освежающий газированный напиток в охлаждённой бутылке 0.5 л.',
       price: 130,
       weight: '500 мл',
@@ -655,7 +657,6 @@
   const progressFillEl = document.getElementById('progress-fill');
   const trackerStagesEl = document.getElementById('tracker-stages');
   const receiptTextEl = document.getElementById('receipt-text');
-  const telegramBtn = document.getElementById('telegram-btn');
   const successMenuBtn = document.getElementById('success-menu-btn');
 
   const TRANSITION_MS = 120;
@@ -1092,8 +1093,13 @@
       card.className = 'cart-item-card';
 
       const extrasText = item.extras.length ? ` • ${item.extras.join(', ')}` : '';
+      const sauceText = item.sauce
+        ? item.sauce === 'Без соуса'
+          ? ', Без соуса'
+          : `, ${item.sauce} соус`
+        : '';
       const metaText = item.size
-        ? `${item.size}${item.sauce ? `, ${item.sauce} соус` : ''}${extrasText}`
+        ? `${item.size}${sauceText}${extrasText}`
         : item.weight || 'Стандартная порция';
 
       const compositionItemsHtml = item.composition
@@ -1360,7 +1366,14 @@
     }, 1000);
   }
 
-  checkoutForm.addEventListener('submit', (event) => {
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  checkoutForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     if (getPhoneDigitsCount() !== 11) {
@@ -1419,30 +1432,84 @@
       .filter(Boolean)
       .join('\n');
 
-    localStorage.setItem(LAST_ORDER_KEY, String(Date.now()));
+    const tgItemsHtml = cart
+      .map((item, idx) => {
+        const extras = item.extras.length ? ` + ${escapeHtml(item.extras.join(', '))}` : '';
+        const saucePart = item.sauce
+          ? item.sauce === 'Без соуса'
+            ? ', Без соуса'
+            : `, ${escapeHtml(item.sauce)} соус`
+          : '';
+        const optPart = item.size
+          ? ` (${escapeHtml(item.size)}${saucePart}${extras})`
+          : item.weight
+          ? ` (${escapeHtml(item.weight)})`
+          : '';
+        return `${idx + 1}. <b>${escapeHtml(item.name)}</b>${optPart} × ${item.qty} — <b>${item.unitPrice * item.qty} ₽</b>`;
+      })
+      .join('\n');
 
-    orderNumberEl.textContent = `#${orderNum}`;
-    receiptTextEl.textContent = receiptLines;
+    const tgMessage = [
+      `<b>🔥 Новый заказ #${orderNum}</b>`,
+      ``,
+      tgItemsHtml,
+      ``,
+      `💰 <b>Итого: ${totalSum} ₽</b>`,
+      `📦 Получение: <b>${escapeHtml(deliveryType)}</b>`,
+      deliveryType === 'Доставка' ? `📍 Адрес: <b>${escapeHtml(address)}</b>` : null,
+      `⏰ Время готовности: <b>${escapeHtml(readyTime)}</b>`,
+      `📞 Телефон: <b>${escapeHtml(phone)}</b>`,
+      `💳 Оплата: <b>${escapeHtml(paymentType)}</b>`,
+      wishes ? `💬 Комментарий: ${escapeHtml(wishes)}` : null
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
 
-    if (CONFIG.telegramUsername) {
-      telegramBtn.href = `https://t.me/${CONFIG.telegramUsername}?text=${encodeURIComponent(
-        receiptLines
-      )}`;
-    } else {
-      telegramBtn.href = `https://t.me/share/url?url=${encodeURIComponent(
-        ' '
-      )}&text=${encodeURIComponent(receiptLines)}`;
+    submitOrderBtn.disabled = true;
+    submitOrderBtn.textContent = 'Отправляем...';
+    submitOrderBtn.classList.add('is-disabled');
+    submitOrderBtn.setAttribute('aria-disabled', 'true');
+
+    try {
+      const response = await fetch(
+        `https://api.telegram.org/bot${CONFIG.telegramBotToken}/sendMessage`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: CONFIG.telegramChatId,
+            text: tgMessage,
+            parse_mode: 'HTML'
+          })
+        }
+      );
+
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result || !result.ok) {
+        throw new Error('Telegram API error');
+      }
+
+      localStorage.setItem(LAST_ORDER_KEY, String(Date.now()));
+
+      orderNumberEl.textContent = `#${orderNum}`;
+      receiptTextEl.textContent = receiptLines;
+
+      sbpBox.hidden = !isSbp;
+      sbpAmountValue.textContent = `${totalSum} ₽`;
+
+      cart.length = 0;
+      updateCartCounter();
+      isOrderSuccessView = true;
+      renderCart();
+      startTracker();
+      cartOverlay.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (error) {
+      showToast('Не удалось отправить заказ. Проверьте интернет или позвоните нам.');
+    } finally {
+      submitOrderBtn.disabled = false;
+      submitOrderBtn.textContent = 'Оформить заказ';
+      updateSubmitState();
     }
-
-    sbpBox.hidden = !isSbp;
-    sbpAmountValue.textContent = `${totalSum} ₽`;
-
-    cart.length = 0;
-    updateCartCounter();
-    isOrderSuccessView = true;
-    renderCart();
-    startTracker();
-    cartOverlay.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   // ================= ОБРАБОТЧИКИ СОБЫТИЙ =================
