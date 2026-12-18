@@ -8,7 +8,7 @@
     phoneHref: 'tel:+79066226538',
     telegramUsername: 'GODLawliet',
     vkUserId: '691651312',
-    vkAccessToken: 'vk1.a.RwqELMLk7QFIaBFQVQ_RHVC7FVRDcCy501Q2c0oU_k5UlDean_NC50eQpSdnOaoJbusG9Q_1rLc5NzsG-mXiVwLLJ8Cz7hOvG1ftMHNFjzvqXYbBeSbmp9HHded1ao_ZatPUwNlAx74uwgawEvNHzZdod8ZsSDx-rg2ey-Y9ze-VmCAsbOKS5wNUU1w_vqIDFsLgXgNckcCRCRxN2Z9b8A',
+    vkAccessToken: '',
     sbpDetails: 'Тестовый реквезит'
   };
 
