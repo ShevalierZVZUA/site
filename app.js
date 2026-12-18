@@ -7,8 +7,6 @@
     phone: '+7 (906) 622-65-38',
     phoneHref: 'tel:+79066226538',
     telegramUsername: 'GODLawliet',
-    vkUserId: '691651312',
-    vkAccessToken: '',
     sbpDetails: 'Тестовый реквезит'
   };
 
@@ -1462,37 +1460,37 @@
     submitOrderBtn.setAttribute('aria-disabled', 'true');
 
     try {
-      const params = new URLSearchParams({
-        user_id: CONFIG.vkUserId,
-        random_id: String(Date.now()),
-        message: orderText,
-        access_token: CONFIG.vkAccessToken,
-        v: '5.199'
-      });
-
-      await fetch('https://api.vk.com/method/messages.send', {
+      const response = await fetch('https://functions.yandexcloud.net/d4efbq6c2cvdo9v0k8qp', {
         method: 'POST',
-        mode: 'no-cors',
-        body: params
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ message: orderText })
       });
 
-      localStorage.setItem(LAST_ORDER_KEY, String(Date.now()));
+      const result = await response.json();
 
-      orderNumberEl.textContent = `#${orderNum}`;
-      receiptTextEl.textContent = receiptLines;
+      if (response.ok && result.ok === true) {
+        localStorage.setItem(LAST_ORDER_KEY, String(Date.now()));
 
-      sbpBox.hidden = !isSbp;
-      sbpAmountValue.textContent = `${totalSum} ₽`;
+        orderNumberEl.textContent = `#${orderNum}`;
+        receiptTextEl.textContent = receiptLines;
 
-      cart.length = 0;
-      updateCartCounter();
-      isOrderSuccessView = true;
-      renderCart();
-      startTracker();
-      cartOverlay.scrollTo({ top: 0, behavior: 'smooth' });
+        sbpBox.hidden = !isSbp;
+        sbpAmountValue.textContent = `${totalSum} ₽`;
+
+        cart.length = 0;
+        updateCartCounter();
+        isOrderSuccessView = true;
+        renderCart();
+        startTracker();
+        cartOverlay.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showToast('Не удалось передать заказ на кухню. Попробуйте ещё раз или позвоните нам');
+      }
     } catch (error) {
       console.error(error);
-      showToast('Ошибка сети при отправке заказа. Попробуйте ещё раз или позвоните нам.');
+      showToast('Не удалось передать заказ на кухню. Попробуйте ещё раз или позвоните нам');
     } finally {
       resetSubmitButton();
     }
